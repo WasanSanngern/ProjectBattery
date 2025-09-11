@@ -1,0 +1,62 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+/* ตั้งค่า Font เริ่มต้น (ถ้ายังไม่มี) */
+body {
+    font-family: 'Kanit', sans-serif;
+}
+
+/* 1. พื้นหลังลาย Carbon Fiber */
+.carbon-bg {
+    background-image: url('https://www.transparenttextures.com/patterns/carbon-fibre-v2.png');
+    background-color: #1a1a1a; /* สีพื้นหลังสำรอง */
+    background-repeat: repeat;
+}
+
+/* 2. สไตล์โลโก้แบบตัวอักษร */
+.logo-text a {
+    text-decoration: none;
+    color: white;
+    line-height: 1;
+}
+
+/* 3. สไตล์ลิงก์เมนู */
+.nav-link {
+    color: white;
+    text-decoration: none;
+    font-weight: 500;
+    padding: 8px 16px;
+    border-radius: 8px;
+    transition: background-color 0.3s, color 0.3s;
+}
+
+.nav-link:hover {
+    background-color: rgba(255, 255, 255, 0.1);
+}
+
+/* สไตล์สำหรับลิงก์ที่กำลังใช้งาน (Active) */
+.active-nav-link {
+    background-color: #facc15; /* สีเหลือง Tailwind (yellow-400) */
+    color: #111827; /* สีดำเกือบสนิท (gray-900) */
+    font-weight: 700;
+    padding: 8px 16px;
+    border-radius: 8px;
+    text-decoration: none;
+}
+
+/* 4. สไตล์ปุ่ม View More */
+.btn-view-more {
+    display: inline-block;
+    background-color: #facc15; /* สีเหลือง Tailwind (yellow-400) */
+    color: #111827; /* สีดำเกือบสนิท (gray-900) */
+    font-weight: 700;
+    padding: 12px 32px;
+    border-radius: 8px;
+    text-decoration: none;
+    transition: background-color 0.3s;
+}
+
+.btn-view-more:hover {
+    background-color: #fde047; /* สีเหลืองที่สว่างขึ้น (yellow-300) */
+}
