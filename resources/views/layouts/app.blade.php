@@ -82,8 +82,6 @@
 
         </div>
     </div>
-    <script src="//cdn.jsdelivr.net/npm/sweetalert2@11"></script>
-    @vite('resources/js/app.js')
     @stack('scripts')  {{-- <-- ตรวจสอบว่ามีบรรทัดนี้ --}}
 </body>
 

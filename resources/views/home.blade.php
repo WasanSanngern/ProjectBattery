@@ -5,7 +5,6 @@
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>Leo Battery</title>
-    <link rel="stylesheet" href="{{ asset('css/skooldio-style.css') }}">
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link href="https://fonts.googleapis.com/css2?family=Kanit:wght@400;500;700&display=swap" rel="stylesheet">
     @vite(['resources/css/app.css', 'resources/js/app.js'])
@@ -286,7 +285,7 @@
 
             <div>
                 <iframe
-                    src="https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d7734.601779418807!2d100.04013329744336!3d14.235661827408043!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x30e251de8638555d%3A0x297da4ab1495955a!2z4Lil4Li14LmC4Lit4LmB4Lia4LiV4LmA4LiV4Lit4Lij4Li14LmI!5e0!3m2!1sth!2sth!4v1754893356562!5m2!1sth!2sth"
+                    src="https://www.google.com/maps/embed/..." {{-- ใส่ URL ที่ถูกต้องจาก Google Maps ที่เป็น https --}}
                     width="100%"
                     height="450"
                     style="border:0;"

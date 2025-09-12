@@ -3,21 +3,37 @@
 namespace App\Http\Controllers;
 
 use Illuminate\Http\Request;
-use App\Events\DeviceStatusReceived;
+use Illuminate\Support\Facades\Log; // Import Log Facade
 
 class WebhookController extends Controller
 {
-    public function handle(Request $request)
+    /**
+     * จัดการ Webhook ที่เข้ามาจากระบบชำระเงิน
+     *
+     * @param  \Illuminate\Http\Request  $request
+     * @return \Illuminate\Http\Response
+     */
+    public function handlePaymentWebhook(Request $request)
     {
-        $validated = $request->validate([
-            'uid' => 'required|string',
-            'status' => 'required|string',
-            'expireAt' => 'required|date',
-        ]);
+        // 1. รับข้อมูลทั้งหมดที่ส่งมา (Payload)
+        $payload = $request->all();
 
-        // ส่งข้อมูลไปยัง Event เพื่อแจ้งเตือนแบบ Real-time
-        event(new DeviceStatusReceived($validated));
+        // 2. บันทึกข้อมูลที่ได้รับลง Log เพื่อตรวจสอบและดีบัก
+        // Log จะถูกเก็บไว้ที่ storage/logs/laravel.log
+        Log::info('Payment Webhook Received:', $payload);
 
-        return response()->json(['message' => 'Received'], 200);
+        // 3. (สำคัญ) เขียน Logic ของคุณตรงนี้
+        // ตัวอย่าง: ค้นหา Order จาก $payload['order_id'] แล้วอัปเดตสถานะ
+        // $order = Order::find($payload['order_id']);
+        // if ($order && $payload['status'] === 'completed') {
+        //     $order->status = 'paid';
+        //     $order->save();
+        //     // อาจจะส่งอีเมลหาลูกค้าต่อ...
+        // }
+
+        // 4. (สำคัญมาก) ส่ง Response กลับไปด้วย HTTP Status 200 OK
+        // เพื่อบอกระบบที่ส่ง Webhook มาว่า "เราได้รับข้อมูลเรียบร้อยแล้ว"
+        // หากไม่ส่งกลับไป ระบบนั้นอาจจะพยายามส่งข้อมูลมาให้เราซ้ำๆ
+        return response()->json(['status' => 'success'], 200);
     }
 }

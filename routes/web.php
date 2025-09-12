@@ -12,6 +12,7 @@ use App\Http\Controllers\WebhookController;
 use App\Http\Controllers\Admin\DeviceController as AdminDeviceController;
 use App\Http\Controllers\User\UserDeviceController;
 
+Route::post('/device-webhook', [WebhookController::class, 'receive']);
 
 // --- ส่วนที่ 1: Route สำหรับบุคคลทั่วไป (ไม่ต้อง Login) ---
 Route::get('/', [HomeController::class, 'index'])->name('home');
