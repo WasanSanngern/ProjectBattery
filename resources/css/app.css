@@ -2,8 +2,6 @@
 @tailwind components;
 @tailwind utilities;
 
-@import "skooldio-style.css";
-
 /* ตั้งค่า Font เริ่มต้น (ถ้ายังไม่มี) */
 body {
     font-family: 'Kanit', sans-serif;

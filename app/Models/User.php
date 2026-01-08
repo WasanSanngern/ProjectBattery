@@ -6,6 +6,7 @@ namespace App\Models;
 use Illuminate\Database\Eloquent\Factories\HasFactory;
 use Illuminate\Foundation\Auth\User as Authenticatable;
 use Illuminate\Notifications\Notifiable;
+use Illuminate\Database\Eloquent\Relations\HasMany;
 
 class User extends Authenticatable
 {
@@ -15,7 +16,7 @@ class User extends Authenticatable
         'name',
         'email',
         'password',
-        'role', // เพิ่ม field role
+        'usertype', // Changed from 'role'
     ];
 
     protected $hidden = [
@@ -36,6 +37,14 @@ class User extends Authenticatable
      */
     public function isAdmin()
     {
-        return $this->role === 'admin'; // เช็คว่า role เป็น admin หรือไม่
+        return $this->usertype === 'admin'; // Changed from 'role'
+    }
+
+    /**
+     * Get the devices for the user.
+     */
+    public function devices(): HasMany
+    {
+        return $this->hasMany(Device::class);
     }
 }

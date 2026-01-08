@@ -19,8 +19,8 @@ class LoginResponse implements LoginResponseContract
         $user = Auth::user();
 
         // --- นี่คือหัวใจหลักของการแยกระบบ ---
-        // ตรวจสอบคอลัมน์ 'role' ของ user
-        if ($user->role === 'admin') {
+        // ตรวจสอบคอลัมน์ 'usertype' ของ user
+        if ($user->usertype === 'admin') {
             // ถ้าเป็น admin, ให้ redirect ไปยัง route ที่ชื่อ 'admin.dashboard'
             return redirect()->route('admin.dashboard');
         }

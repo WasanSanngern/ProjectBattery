@@ -2,19 +2,11 @@
 
 use Illuminate\Http\Request;
 use Illuminate\Support\Facades\Route;
-use Illuminate\Support\Facades\Log;
+use App\Http\Controllers\Admin\DeviceController;
 
-Route::post('/webhook/receive', function (Request $request) {
-    // รับข้อมูลทั้งหมดที่ส่งเข้ามา
-    $data = $request->all();
-
-    // บันทึกข้อมูลลง Log เพื่อตรวจสอบ
-    // Log จะอยู่ที่ storage/logs/laravel.log
-    Log::info('Webhook Received:', $data);
-
-    // ส่งคำตอบกลับไปว่าได้รับข้อมูลเรียบร้อยแล้ว
-    return response()->json([
-        'status' => 'success',
-        'message' => 'Hello world.'
-    ], 200);
+Route::middleware(['auth:sanctum'])->get('/user', function (Request $request) {
+    return $request->user();
 });
+
+Route::post('/devices/update-warranty', [DeviceController::class, 'updateWarranty']);
+Route::post('/rfid/scan', [DeviceController::class, 'handleRfidScan']);

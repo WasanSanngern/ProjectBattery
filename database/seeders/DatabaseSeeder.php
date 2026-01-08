@@ -13,11 +13,17 @@ class DatabaseSeeder extends Seeder
      */
     public function run(): void
     {
-        // User::factory(10)->create();
-
+        // Create a regular user. The 'usertype' column will default to 'user'.
         User::factory()->create([
             'name' => 'Test User',
             'email' => 'test@example.com',
+        ]);
+
+        // Create an admin user, explicitly setting the 'usertype'.
+        User::factory()->create([
+            'name' => 'Admin',
+            'email' => 'admin@example.com',
+            'usertype' => 'admin', // Corrected from 'role' to 'usertype'
         ]);
     }
 }

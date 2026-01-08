@@ -1,79 +1,57 @@
 <x-app-layout>
-    {{-- Page Header --}}
     <x-slot name="header">
-        <h2 class="text-xl font-semibold leading-tight text-gray-800">
-            แก้ไขข้อมูลอุปกรณ์
+        <h2 class="font-semibold text-xl text-gray-800 leading-tight">
+            {{ __('แก้ไขข้อมูลอุปกรณ์') }}
         </h2>
     </x-slot>
 
-    {{-- Page Content --}}
-    <div class="py-12 bg-gray-100">
-        <div class="mx-auto max-w-7xl sm:px-6 lg:px-8">
-            <div class="overflow-hidden bg-white shadow-sm sm:rounded-lg">
-                <div class="p-6">
-
-                    <h3 class="mb-6 text-2xl font-bold text-gray-900">
-                        แก้ไขอุปกรณ์: {{ $device->uid }}
-                    </h3>
-
-                    {{-- Form สำหรับแก้ไขข้อมูล --}}
-                    <form method="POST" action="{{ route('admin.devices.update', $device->id) }}">
+    <div class="py-12">
+        <div class="max-w-7xl mx-auto sm:px-6 lg:px-8">
+            <div class="bg-white overflow-hidden shadow-sm sm:rounded-lg">
+                <div class="p-6 text-gray-900">
+                    <form action="{{ route('admin.devices.update', $device->id) }}" method="POST">
                         @csrf
-                        @method('PUT') {{-- ใช้ PUT สำหรับการอัปเดต --}}
+                        @method('PUT')
 
-                        {{-- ฟิลด์ UID --}}
                         <div class="mb-4">
-                            <label for="uid" class="block mb-2 text-sm font-bold text-gray-700">UID:</label>
-                            <input type="text" id="uid" name="uid" value="{{ old('uid', $device->uid) }}"
-    class="w-full px-3 py-2 leading-tight text-gray-800 bg-gray-200 border border-gray-300 rounded focus:outline-none focus:border-blue-500 @error('uid') border-red-500 @enderror" readonly>
+                            <label for="uid" class="block text-sm font-medium text-gray-700">UID</label>
+                            <input type="text" name="uid" id="uid" value="{{ old('uid', $device->uid) }}" class="mt-1 focus:ring-indigo-500 focus:border-indigo-500 block w-full shadow-sm sm:text-sm border-gray-300 rounded-md">
                             @error('uid')
-                                <p class="mt-1 text-xs italic text-red-500">{{ $message }}</p>
+                                <p class="mt-2 text-sm text-red-600">{{ $message }}</p>
                             @enderror
                         </div>
 
-                        {{-- ฟิลด์ ยี่ห้อ (Brand) --}}
                         <div class="mb-4">
-                            <label for="brand" class="block mb-2 text-sm font-bold text-gray-700">ยี่ห้อ:</label>
-                            <input type="text" id="brand" name="brand" value="{{ old('brand', $device->brand) }}"
-                                   class="w-full px-3 py-2 leading-tight text-gray-800 bg-gray-200 border border-gray-300 rounded focus:outline-none focus:border-blue-500 @error('brand') border-red-500 @enderror">
-                            @error('brand')
-                                <p class="mt-1 text-xs italic text-red-500">{{ $message }}</p>
+                            <label for="battery_brand" class="block text-sm font-medium text-gray-700">ยี่ห้อแบตเตอรี่</label>
+                            <input type="text" name="battery_brand" id="battery_brand" value="{{ old('battery_brand', $device->battery_brand) }}" class="mt-1 focus:ring-indigo-500 focus:border-indigo-500 block w-full shadow-sm sm:text-sm border-gray-300 rounded-md">
+                            @error('battery_brand')
+                                <p class="mt-2 text-sm text-red-600">{{ $message }}</p>
                             @enderror
                         </div>
 
-                        {{-- ฟิลด์ รุ่น (Model) --}}
                         <div class="mb-4">
-                            <label for="model" class="block mb-2 text-sm font-bold text-gray-700">รุ่น:</label>
-                            <input type="text" id="model" name="model" value="{{ old('model', $device->model) }}"
-                                   class="w-full px-3 py-2 leading-tight text-gray-800 bg-gray-200 border border-gray-300 rounded focus:outline-none focus:border-blue-500 @error('model') border-red-500 @enderror">
-                            @error('model')
-                                <p class="mt-1 text-xs italic text-red-500">{{ $message }}</p>
+                            <label for="car_license_plate" class="block text-sm font-medium text-gray-700">ทะเบียนรถ</label>
+                            <input type="text" name="car_license_plate" id="car_license_plate" value="{{ old('car_license_plate', $device->car_license_plate) }}" class="mt-1 focus:ring-indigo-500 focus:border-indigo-500 block w-full shadow-sm sm:text-sm border-gray-300 rounded-md">
+                            @error('car_license_plate')
+                                <p class="mt-2 text-sm text-red-600">{{ $message }}</p>
                             @enderror
                         </div>
 
-                        {{-- ฟิลด์ ความจุ (Capacity) --}}
-                        <div class="mb-6">
-                            <label for="capacity" class="block mb-2 text-sm font-bold text-gray-700">ความจุ:</label>
-                            <input type="text" id="capacity" name="capacity" value="{{ old('capacity', $device->capacity) }}"
-                                   class="w-full px-3 py-2 leading-tight text-gray-800 bg-gray-200 border border-gray-300 rounded focus:outline-none focus:border-blue-500 @error('capacity') border-red-500 @enderror">
-                            @error('capacity')
-                                <p class="mt-1 text-xs italic text-red-500">{{ $message }}</p>
+                        <div class="mb-4">
+                            <label for="expires_at" class="block text-sm font-medium text-gray-700">วันหมดอายุ</label>
+                            <input type="date" name="expires_at" id="expires_at" value="{{ old('expires_at', $device->expires_at ? $device->expires_at->format('Y-m-d') : '') }}" class="mt-1 focus:ring-indigo-500 focus:border-indigo-500 block w-full shadow-sm sm:text-sm border-gray-300 rounded-md">
+                            @error('expires_at')
+                                <p class="mt-2 text-sm text-red-600">{{ $message }}</p>
                             @enderror
                         </div>
 
-                        {{-- ปุ่ม Submit และ Cancel --}}
-                        <div class="flex items-center justify-start">
-                            <button type="submit"
-                                    class="px-4 py-2 font-bold text-white transition bg-gray-800 rounded-lg hover:bg-gray-700 focus:outline-none focus:shadow-outline">
-                                บันทึกการแก้ไข
+                        <div class="flex items-center justify-end mt-4">
+                            <a href="{{ route('admin.devices.index') }}" class="text-gray-600 hover:text-gray-900 mr-4">ยกเลิก</a>
+                            <button type="submit" class="inline-flex items-center px-4 py-2 bg-gray-800 border border-transparent rounded-md font-semibold text-xs text-white uppercase tracking-widest hover:bg-gray-700 active:bg-gray-900 focus:outline-none focus:border-gray-900 focus:ring ring-gray-300 disabled:opacity-25 transition ease-in-out duration-150">
+                                บันทึกการเปลี่ยนแปลง
                             </button>
-                            <a href="{{ route('admin.devices.index') }}"
-                               class="inline-block ml-4 text-sm font-bold text-gray-600 align-baseline hover:text-gray-900">
-                                ยกเลิก
-                            </a>
                         </div>
                     </form>
-
                 </div>
             </div>
         </div>

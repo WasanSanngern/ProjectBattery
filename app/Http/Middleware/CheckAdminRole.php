@@ -11,13 +11,13 @@ class CheckAdminRole
 {
     public function handle(Request $request, Closure $next): Response
     {
-        // ตรวจสอบว่า user ที่ login อยู่ มี usertype เป็น 'admin' หรือไม่
+        // Check if the logged-in user has the 'admin' usertype
         if (Auth::check() && Auth::user()->usertype == 'admin') {
-            // ถ้าใช่, ให้ผ่านด่านไปได้เลย
+            // If yes, allow access
             return $next($request);
         }
 
-        // ถ้าไม่ใช่ 'admin' ให้ปฏิเสธการเข้าถึง
-        abort(403, 'UNAUTHORIZED ACTION. YOU ARE NOT AN ADMIN.');
+        // If not an admin, redirect to the regular user dashboard
+        return redirect('/dashboard');
     }
 }

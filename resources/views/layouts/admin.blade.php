@@ -19,6 +19,7 @@
             color: white;
             height: 100vh;
             padding: 20px;
+            position: fixed;
         }
 
         .sidebar h2 {
@@ -45,27 +46,22 @@
         .main-content {
             flex-grow: 1;
             padding: 20px;
+            margin-left: 270px; /* เพิ่ม margin-left ให้เท่ากับความกว้างของ sidebar + padding */
         }
     </style>
 </head>
 
 <body>
 
-    {{-- ส่วนของแถบเมนูด้านซ้าย (Sidebar) --}}
     <div class="sidebar">
-        <h2>Admin Menu</h2>
-        <ul>
-            <li><a href="#">Dashboard</a></li>
-            <li><a href="#">Batteries</a></li>
-            <li><a href="#">Customers</a></li>
-            <li><a href="#">Users</a></li>
-        </ul>
+        {{-- ส่วนของแถบเมนูด้านซ้าย (Sidebar) --}}
+        @include('layouts.navigation')
     </div>
 
     {{-- ส่วนของเนื้อหาหลักที่จะเปลี่ยนไปในแต่ละหน้า --}}
-    <div class="main-content">
+    <main class="main-content">
         @yield('content')
-    </div>
+    </main>
     @stack('scripts')
 </body>
 

@@ -12,34 +12,36 @@
     <link rel="preconnect" href="https://fonts.bunny.net">
     <link href="https://fonts.bunny.net/css?family=figtree:400,500,600&display=swap" rel="stylesheet" />
 
-    <script defer src="https://cdn.jsdelivr.net/npm/alpinejs@3.x.x/dist/cdn.min.js"></script>
+    <!-- SweetAlert2 -->
     <script src="https://cdn.jsdelivr.net/npm/sweetalert2@11"></script>
 
-    <!-- Scripts -->
+    <!-- Alpine.js Core (DEFER is important) -->
+    <script defer src="https://cdn.jsdelivr.net/npm/alpinejs@3.x.x/dist/cdn.min.js"></script>
+
+    <!-- App Styles and Scripts (Vite) -->
     @vite(['resources/css/app.css', 'resources/js/app.js'])
+
+    <!-- Page-specific Styles -->
+    @stack('styles')
 </head>
 
 <body class="font-sans antialiased">
     <div class="min-h-screen bg-gray-100">
-        {{-- 1. สร้าง Flex Container หลัก --}}
         <div class="flex min-h-screen">
 
-            {{-- 2. เมนู (Sidebar) จะกลายเป็นคอลัมน์แรก --}}
-            @include('layouts.navigation')
+            @auth
+                @include('layouts.navigation')
+            @endauth
 
-            {{-- 3. ส่วนเนื้อหาจะอยู่ใน Div ที่ขยายเต็มพื้นที่ที่เหลือ --}}
-            <div class="flex-1">
+            <div class="flex-1 @if(Auth::check()) ml-64 @endif">
                 @if (isset($header))
                 <header class="bg-white shadow">
-                    {{-- เพิ่ม class เพื่อจัดตำแหน่งให้หัวข้ออยู่ซ้าย และ Dropdown อยู่ขวา --}}
                     <div class="max-w-7xl mx-auto py-6 px-4 sm:px-6 lg:px-8 flex justify-between items-center">
 
-                        {{-- ส่วนแสดงชื่อหัวข้อของหน้า (เช่น Dashboard) --}}
                         <h2 class="font-semibold text-xl text-gray-800 leading-tight">
                             {{ $header }}
                         </h2>
 
-                        {{-- วางโค้ด Dropdown ที่ตัดมาไว้ตรงนี้ --}}
                         <div class="hidden sm:flex sm:items-center sm:ms-6">
                             @auth
                             <x-dropdown align="right" width="48">
@@ -52,9 +54,15 @@
                                     </button>
                                 </x-slot>
                                 <x-slot name="content">
-                                    <x-dropdown-link :href="route('profile.edit')">
-                                        {{ __('Profile') }}
-                                    </x-dropdown-link>
+                                    @if (Auth::user()->usertype == 'admin')
+                                        <x-dropdown-link :href="route('admin.profile.edit')">
+                                            {{ __('Profile') }}
+                                        </x-dropdown-link>
+                                    @else
+                                        <x-dropdown-link :href="route('profile.edit')">
+                                            {{ __('Profile') }}
+                                        </x-dropdown-link>
+                                    @endif
                                     <form method="POST" action="{{ route('logout') }}">
                                         @csrf
                                         <x-dropdown-link :href="route('logout')" onclick="event.preventDefault(); this.closest('form').submit();">
@@ -82,7 +90,9 @@
 
         </div>
     </div>
-    @stack('scripts')  {{-- <-- ตรวจสอบว่ามีบรรทัดนี้ --}}
+
+    <!-- Page-specific Scripts -->
+    @stack('scripts')
 </body>
 
 </html>

@@ -2,18 +2,22 @@
 <html lang="th">
 
 <head>
+
+    
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>Leo Battery</title>
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link href="https://fonts.googleapis.com/css2?family=Kanit:wght@400;500;700&display=swap" rel="stylesheet">
     @vite(['resources/css/app.css', 'resources/js/app.js'])
+    
+
 </head>
 
 <body class="bg-gray-100">
 
     <div
-        x-data="{ isLoginOpen: false, isRegisterOpen: false }"
+        x-data="{ isLoginOpen: true, isRegisterOpen: false }"
         @keydown.escape.window="isLoginOpen = false; isRegisterOpen = false"
         class="carbon-bg text-white">
         <div class="container mx-auto px-4">
@@ -285,8 +289,7 @@
 
             <div>
                 <iframe
-                    src="https://www.google.com/maps/embed/..." {{-- ใส่ URL ที่ถูกต้องจาก Google Maps ที่เป็น https --}}
-                    width="100%"
+                    src="https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d3867.3094369108626!2d100.03787987486533!3d14.235162686208968!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x30e251de8638555d%3A0x297da4ab1495955a!2z4Lil4Li14LmC4Lit4LmB4Lia4LiV4LmA4LiV4Lit4Lij4Li14LmI!5e0!3m2!1sen!2sth!4v1758016533425!5m2!1sen!2sth" width="1500" height="450" style="border:0;" allowfullscreen="" loading="lazy" referrerpolicy="no-referrer-when-downgrade
                     height="450"
                     style="border:0;"
                     allowfullscreen=""

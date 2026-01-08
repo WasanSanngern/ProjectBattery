@@ -11,13 +11,11 @@ export default {
 
     theme: {
         extend: {
-            backgroundImage: {
-                // วาง URL ที่ถูกต้องตรงนี้
-                'carbon-pattern': "url('https://img.freepik.com/free-vector/abstract-dark-grey-carbon-fiber-background_1159-22588.jpg')",
-            }
+            fontFamily: {
+                sans: ['Figtree', ...defaultTheme.fontFamily.sans],
+            },
         },
     },
-
 
     plugins: [forms],
 };

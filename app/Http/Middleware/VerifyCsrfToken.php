@@ -12,7 +12,6 @@ class VerifyCsrfToken extends Middleware
      * @var array<int, string>
      */
     protected $except = [
-        // เพิ่มบรรทัดนี้เข้าไป
-        'api/webhook/*' // ใช้ wildcard (*) เพื่อยกเว้นทุก URL ที่ขึ้นต้นด้วย /api/webhook/
+        'webhook-rev' // <-- เพิ่ม path ของคุณที่นี่
     ];
 }

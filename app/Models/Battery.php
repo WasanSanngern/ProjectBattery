@@ -10,11 +10,9 @@ class Battery extends Model
     use HasFactory;
 
     protected $fillable = [
-        'warranty_code',
-        'brand',
-        'model',
-        'voltage',
-        'capacity',
-        'installation_date',
+        'battery_model',
+        'serial_number',
+        'rfid',
+        'status',
     ];
 }

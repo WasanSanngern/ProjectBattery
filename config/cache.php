@@ -64,7 +64,7 @@ return [
             ],
             'servers' => [
                 [
-                    'host' => env('MEMCACHED_HOST', '127.0.0.1'),
+                    'host' => env('MEMCACHED_HOST', 'https://9000-idx-projectbettery-1742981410144.cluster-bec2e4635ng44w7ed22sa22hes.cloudworkstations.dev'),
                     'port' => env('MEMCACHED_PORT', 11211),
                     'weight' => 100,
                 ],

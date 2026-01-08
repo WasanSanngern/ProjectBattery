@@ -1,5 +1,4 @@
-
-    {{-- 1. เปลี่ยน Header ให้เป็นของ User --}}
+<x-app-layout>
     <x-slot name="header">
         <h2 class="text-xl font-semibold leading-tight text-gray-800">
             อุปกรณ์ของฉัน
@@ -8,49 +7,55 @@
 
     <div class="py-12 bg-gray-100">
         <div class="mx-auto max-w-7xl sm:px-6 lg:px-8">
-            <div class="overflow-hidden bg-white shadow-sm sm:rounded-lg">
-                <div class="p-6 text-gray-800">
+            <div class="p-6 text-gray-800">
 
-                    {{-- 2. เปลี่ยนหัวข้อ และลบปุ่ม "เพิ่มอุปกรณ์" ของ Admin ออกไป --}}
-                    <div class="flex items-center justify-between mb-6">
-                        <h3 class="text-2xl font-bold text-gray-900">รายการอุปกรณ์ของคุณ</h3>
-                    </div>
-
-                    {{-- 3. ตารางแสดงผลที่ปรับให้เหมาะกับ User --}}
-                    <div class="overflow-x-auto">
-                        <table class="w-full border-collapse">
-                            <thead>
-                                <tr class="border-b border-gray-200 bg-gray-100">
-                                    {{-- 4. เปลี่ยนหัวตารางให้แสดงข้อมูลที่ User สนใจ --}}
-                                    <th class="p-3 text-left uppercase text-gray-600">UID</th>
-                                    <th class="p-3 text-left uppercase text-gray-600">ยี่ห้อ</th>
-                                    <th class="p-3 text-left uppercase text-gray-600">รุ่น</th>
-                                    <th class="p-3 text-left uppercase text-gray-600">ความจุ</th>
-                                    <th class="p-3 text-center uppercase text-gray-600">วันที่เพิ่มเข้าระบบ</th>
-                                </tr>
-                            </thead>
-                            <tbody>
-                                @forelse ($devices as $device)
-                                <tr class="border-b border-gray-200 hover:bg-gray-50">
-                                    {{-- 5. แสดงข้อมูลจากคอลัมน์ที่ถูกต้อง --}}
-                                    <td class="p-3 font-mono">{{ $device->uid }}</td>
-                                    <td class="p-3">{{ $device->brand }}</td>
-                                    <td class="p-3">{{ $device->model }}</td>
-                                    <td class="p-3">{{ $device->capacity ?? '-' }}</td>
-                                    <td class="p-3 text-center">{{ $device->created_at->format('d/m/Y') }}</td>
-                                </tr>
-                                @empty
-                                <tr id="no-devices-row">
-                                    {{-- 6. เปลี่ยนข้อความเมื่อไม่พบข้อมูล --}}
-                                    <td colspan="5" class="p-6 text-center text-gray-400">คุณยังไม่มีข้อมูลอุปกรณ์ในระบบ</td>
-                                </tr>
-                                @endforelse
-                            </tbody>
-                        </table>
-                    </div>
+                <div class="flex items-center justify-between mb-6">
+                    <h3 class="text-2xl font-bold text-gray-900">รายการอุปกรณ์ของคุณ</h3>
                 </div>
+
+                {{-- Grid for cards --}}
+                <div class="grid grid-cols-1 gap-6 md:grid-cols-2 lg:grid-cols-3">
+                    @forelse ($devices as $device)
+                    <div class="overflow-hidden bg-white rounded-lg shadow-md">
+                        <div class="p-4 font-mono text-lg text-white bg-gray-800">
+                            {{ $device->uid }}
+                        </div>
+                        <div class="p-6 border-t border-gray-200">
+                            <div class="mb-4">
+                                <p class="text-sm text-gray-500 uppercase">ยี่ห้อแบตเตอรี่</p>
+                                <p class="text-xl text-gray-900">{{ $device->battery_brand ?? '-' }}</p>
+                            </div>
+                            <div class="mb-4">
+                                <p class="text-sm text-gray-500 uppercase">ความจุ (Ah)</p>
+                                <p class="text-xl text-gray-900">{{ $device->capacity ?? '-' }}</p>
+                            </div>
+                            <div class="mb-4">
+                                <p class="text-sm text-gray-500 uppercase">แรงดันไฟฟ้า (V)</p>
+                                <p class="text-xl text-gray-900">{{ $device->voltage ?? '-' }}</p>
+                            </div>
+                            <div class="mb-4">
+                                <p class="text-sm text-gray-500 uppercase">ทะเบียนรถ</p>
+                                <p class="text-xl text-gray-900">{{ $device->car_license_plate ?? '-' }}</p>
+                            </div>
+                        </div>
+                        <div class="px-6 py-4 bg-gray-50 border-t border-gray-200">
+                            <p class="text-sm text-gray-500">
+                                วันเริ่มประกัน:
+                                {{ $device->createAt ? \Carbon\Carbon::parse($device->createAt)->translatedFormat('d F Y') : '-' }}
+
+                            </p>
+                        </div>
+                    </div>
+                    @empty
+                    <div class="col-span-1 md:col-span-2 lg:col-span-3">
+                        <div class="p-6 text-center text-gray-500 bg-white rounded-lg shadow-sm">
+                            <p>คุณยังไม่มีข้อมูลอุปกรณ์ในระบบ</p>
+                        </div>
+                    </div>
+                    @endforelse
+                </div>
+
             </div>
         </div>
     </div>
-    {{-- 7. ไม่ต้องมีส่วน @push('scripts') หรือ @section('scripts') เพราะเราไม่ได้ใช้ Real-time หรือ JS ที่ซับซ้อน --}}
 </x-app-layout>

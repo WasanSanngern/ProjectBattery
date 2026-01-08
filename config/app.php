@@ -52,7 +52,9 @@ return [
     |
     */
 
-    'url' => env('APP_URL', 'http://localhost'),
+    'url' => env('APP_URL', 'https://9000-idx-projectbettery-1742981410144.cluster-bec2e4635ng44w7ed22sa22hes.cloudworkstations.dev/'),
+    
+    'asset_url' => env('ASSET_URL', 'https://9000-idx-projectbettery-1742981410144.cluster-bec2e4635ng44w7ed22sa22hes.cloudworkstations.dev/'),
 
     /*
     |--------------------------------------------------------------------------

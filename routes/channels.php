@@ -17,11 +17,6 @@ Broadcast::channel('App.Models.User.{id}', function ($user, $id) {
     return (int) $user->id === (int) $id;
 });
 
-// This is the authorization logic for our admin dashboard channel.
-// It checks if the currently logged-in user has the role of 'admin'.
-Broadcast::channel('admin-dashboard', function ($user) {
-    // Make sure your User model has a 'role' column or attribute.
-    // Adjust this condition if you check for admin status differently.
-    return $user !== null && $user->role === 'admin';
+Broadcast::channel('device-status', function () {
+    return true; // Allow all users to listen to this channel for now
 });
-

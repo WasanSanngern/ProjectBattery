@@ -13,15 +13,16 @@ return Application::configure(basePath: dirname(__DIR__))
         health: '/up',
     )
     ->withMiddleware(function (Middleware $middleware) {
-        // การลงทะเบียน Middleware Aliases (ส่วนนี้ของคุณถูกต้องแล้ว)
+        // เพิ่ม TrustProxies middleware ให้ทำงานเป็นตัวแรก
+        $middleware->prepend(\App\Http\Middleware\TrustProxies::class);
+
+        // การลงทะเบียน Middleware Aliases
         $middleware->alias([
             'admin' => CheckAdminRole::class,
             'user'  => CheckUserRole::class,
         ]);
 
-        // =================================================================
-        // == เพิ่มบรรทัดนี้เพื่อป้องกันการ Cache ของเบราว์เซอร์ ==
-        // =================================================================
+        // ป้องกันการ Cache ของเบราว์เซอร์
         $middleware->append(\App\Http\Middleware\PreventBrowserCaching::class);
     })
     ->withExceptions(function (Exceptions $exceptions) {
